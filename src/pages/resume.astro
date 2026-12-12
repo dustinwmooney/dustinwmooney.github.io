@@ -23,7 +23,7 @@ import { jobs, additional, skills } from "../data/resume";
     <h2>Experience</h2>
     {jobs.map((j) => (
       <article style="margin: 2rem 0;">
-        <h3>{j.role}</h3>
+        <h3 style="text-transform: uppercase;">{j.role}</h3>
         <p class="meta" style="margin: 0.25rem 0 0.7rem;">
           {j.org} · {j.where} · {j.when}
         </p>
@@ -55,7 +55,7 @@ import { jobs, additional, skills } from "../data/resume";
     <ul class="post-list" style="margin-top: 0.6rem;">
       {additional.map((a) => (
         <li>
-          <span class="title">{a.role}, {a.org} <span class="meta">— {a.where}</span></span>
+          <span class="title"><span style="text-transform: uppercase;">{a.role}</span>, {a.org} <span class="meta">— {a.where}</span></span>
           <time>{a.when}</time>
         </li>
       ))}
