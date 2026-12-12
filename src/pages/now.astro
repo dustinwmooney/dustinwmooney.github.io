@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+// Every "Now" note, newest first, with a light rule between each one.
+// The homepage shows only the newest three and links here.
+const notes = (await getCollection('now')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const rendered = await Promise.all(notes.map(async (n) => ({ ...n, Content: (await render(n)).Content })));
+const full = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title="Now — Dustin Mooney" description="What Dustin Mooney is working on, reading, and building, in short dated notes.">
+  <section style="margin-top: 3.5rem;">
+    <h1>Now</h1>
+    <p class="meta" style="margin-top: 0.7rem;">What I'm working on, reading, and building, newest first.</p>
+  </section>
+
+  <div class="now-list">
+    {rendered.map((n) => (
+      <article>
+        <span class="mono when">{full(n.data.date)}</span>
+        <div class="note"><n.Content /></div>
+      </article>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .now-list { margin-top: 2.6rem; border-top: 1px solid var(--rule); }
+  .now-list article { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .now-list .note :global(p) { margin: 0; line-height: 1.6; }
+  @media (max-width: 600px) {
+    .now-list article { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
+</style>

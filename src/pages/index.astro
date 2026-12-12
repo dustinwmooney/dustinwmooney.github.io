@@ -6,7 +6,7 @@ import { jobs } from '../data/resume';
 const posts = (await getCollection('writing', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
-const notes = (await getCollection('now')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const notes = (await getCollection('now')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 const rendered = await Promise.all(notes.map(async (n) => ({ ...n, Content: (await render(n)).Content })));
 const newest = notes[0]?.data.date;
 
@@ -25,7 +25,7 @@ const full = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: '
 
   {rendered.length > 0 && (
     <section class="section" id="now">
-      <h2 class="section-h">Now <span class="mono">updated {monthYear(newest)}</span></h2>
+      <h2 class="section-h">Now <span class="mono">updated {monthYear(newest)} · <a href="/now/">all updates</a></span></h2>
       <div class="now">
         {rendered.map((n) => (
           <article><span class="mono">{day(n.data.date)}</span><div class="note"><n.Content /></div></article>
