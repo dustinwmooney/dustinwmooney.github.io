@@ -25,9 +25,14 @@ const full = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: '
 </Base>
 
 <style>
-  .now-list { margin-top: 2.6rem; border-top: 1px solid var(--rule); }
+  .now-list { margin-top: 2.6rem; }
   .now-list article { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
   .now-list .note :global(p) { margin: 0; line-height: 1.6; }
+  /* Trial: the newest note is highlighted in the site yellow, text in the page background colour. */
+  .now-list article:first-child .note :global(p) {
+    display: inline; background: var(--accent); color: var(--bg); padding: 0.12em 0.3em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.75;
+  }
   @media (max-width: 600px) {
     .now-list article { grid-template-columns: 1fr; gap: 0.3rem; }
   }
