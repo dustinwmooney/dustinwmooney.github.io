@@ -28,9 +28,12 @@ const full = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: '
   .now-list { margin-top: 2.6rem; }
   .now-list article { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
   .now-list .note :global(p) { margin: 0; line-height: 1.6; }
-  /* Trial: the newest note is highlighted in the site yellow, text in the page background colour. */
+  /* Trial: the newest note and its date are highlighted in the site yellow, with dark text in both themes. */
+  .now-list article:first-child .when {
+    justify-self: start; background: var(--accent); color: var(--on-accent); padding: 0.12em 0.4em;
+  }
   .now-list article:first-child .note :global(p) {
-    display: inline; background: var(--accent); color: var(--bg); padding: 0.12em 0.3em;
+    display: inline; background: var(--accent); color: var(--on-accent); padding: 0.12em 0.3em;
     -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.75;
   }
   @media (max-width: 600px) {
