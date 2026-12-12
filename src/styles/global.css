@@ -41,7 +41,7 @@ html.dark-active .theme-toggle .sun { display: block; }
 html.dark-active .theme-toggle .moon { display: none; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 112.5%; }
+html { scroll-behavior: smooth; font-size: 112.5%; scroll-padding-top: 125px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
