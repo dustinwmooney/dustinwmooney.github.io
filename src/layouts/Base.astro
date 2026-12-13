@@ -10,6 +10,8 @@ interface Props {
   ogType?: string;
   jsonLd?: Record<string, unknown>;
   wide?: boolean;
+  /** Optional page-specific max width, e.g. the resume runs 20% wider than the default. */
+  maxWidth?: string;
 }
 const {
   title,
@@ -17,6 +19,7 @@ const {
   ogType = 'website',
   jsonLd,
   wide = false,
+  maxWidth,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
@@ -133,7 +136,7 @@ const menu = [
       </nav>
     </div>
 
-    <div class={wide ? 'wide' : 'wrap'}>
+    <div class={wide ? 'wide' : 'wrap'} style={maxWidth ? `max-width: ${maxWidth};` : undefined}>
       <main data-pagefind-body>
         <slot />
       </main>
