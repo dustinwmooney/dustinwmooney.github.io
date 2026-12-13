@@ -38,7 +38,7 @@ import { jobs, additional, skills } from "../data/resume";
   <hr />
 
   <section>
-    <h2>Education &amp; Certifications</h2>
+    <h2 style="font-size: calc(1.85rem * 1.3);">Education &amp; Certifications</h2>
     <p style="margin-top: 1rem; text-transform: uppercase;">
       <strong>B.A. Political Science</strong> — University of Central Florida (2013)
     </p>
@@ -51,7 +51,7 @@ import { jobs, additional, skills } from "../data/resume";
   <hr />
 
   <section>
-    <h2 id="additional">Additional Experience</h2>
+    <h2 id="additional" style="font-size: calc(1.85rem * 1.3);">Additional Experience</h2>
     <ul class="post-list" style="margin-top: 0.6rem;">
       {additional.map((a, i) => (
         <li style={i === additional.length - 1 ? 'border-bottom: none;' : undefined}>
@@ -65,7 +65,7 @@ import { jobs, additional, skills } from "../data/resume";
   <hr />
 
   <section>
-    <h2>Skills</h2>
+    <h2 style="font-size: calc(1.85rem * 1.3);">Skills</h2>
     <p style="margin-top: 0.8rem;" class="meta">{skills}</p>
   </section>
 </Base>
