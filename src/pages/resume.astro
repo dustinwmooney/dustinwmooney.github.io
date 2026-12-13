@@ -53,8 +53,8 @@ import { jobs, additional, skills } from "../data/resume";
   <section>
     <h2 id="additional">Additional Experience</h2>
     <ul class="post-list" style="margin-top: 0.6rem;">
-      {additional.map((a) => (
-        <li>
+      {additional.map((a, i) => (
+        <li style={i === additional.length - 1 ? 'border-bottom: none;' : undefined}>
           <span class="title"><span style="text-transform: uppercase;">{a.role}</span>, {a.org} <span class="meta">— {a.where}</span></span>
           <time>{a.when}</time>
         </li>
